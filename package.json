@@ -1,0 +1,61 @@
+{
+  "name": "bugtorrent",
+  "productName": "BugTorrent",
+  "version": "1.0.0",
+  "description": "Cliente torrent 100% gratuito, sem anúncios — por Robin Bug (@eusourobinbug)",
+  "main": "src/main.js",
+  "type": "module",
+  "author": "Robin Bug (@eusourobinbug)",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.robinbug.bugtorrent",
+    "productName": "BugTorrent",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "fileAssociations": [
+      {
+        "ext": "torrent",
+        "name": "Arquivo torrent",
+        "role": "Viewer"
+      }
+    ],
+    "protocols": [
+      {
+        "name": "Link magnet",
+        "schemes": [
+          "magnet"
+        ]
+      }
+    ]
+  },
+  "dependencies": {
+    "@fontsource/chakra-petch": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "parse-torrent": "^11.0.24",
+    "webtorrent": "^3.0.21"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}
